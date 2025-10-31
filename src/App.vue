@@ -1,47 +1,38 @@
-<script setup>
-import HelloWorld from './components/HelloWorld.vue'
-import TheWelcome from './components/TheWelcome.vue'
-</script>
-
 <template>
+<div>
   <header>
-    <img alt="Vue logo" class="logo" src="./assets/logo.svg" width="125" height="125" />
-
-    <div class="wrapper">
-      <HelloWorld msg="You did it!" />
-    </div>
+    <nav>
+      <ul>
+        <li><router-link to="/">Home</router-link></li>
+        <li><router-link to="/sobre">Sobre</router-link></li>
+        <li><router-link :to="{name: 'Contato'}">Contato</router-link></li>
+      </ul>
+    </nav>
   </header>
-
-  <main>
-    <TheWelcome />
-  </main>
+  <router-view/>
+</div>
 </template>
 
-<style scoped>
-header {
-  line-height: 1.5;
+<style>
+body, html {
+  margin: auto;
 }
-
-.logo {
-  display: block;
-  margin: 0 auto 2rem;
+header{
+  background-color: rgb(24,124,64);
 }
-
-@media (min-width: 1024px) {
-  header {
-    display: flex;
-    place-items: center;
-    padding-right: calc(var(--section-gap) / 2);
-  }
-
-  .logo {
-    margin: 0 2rem 0 0;
-  }
-
-  header .wrapper {
-    display: flex;
-    place-items: flex-start;
-    flex-wrap: wrap;
-  }
+ul{
+  margin: 0;
+  padding: 1rem;
+  display: flex;
+  gap: 1rem;
+  list-style: none;
+  color: white;
+}
+a{
+  color: white;
+  text-decoration: none;
+}
+.router-link-active{
+  color: rgb(2, 244 , 54);
 }
 </style>
